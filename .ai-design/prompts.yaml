@@ -1,0 +1,18 @@
+# Prompts del Sistema y Lógica de Negocio IA
+# El Agente debe leer este archivo para construir e inyectar el comportamiento a los flujos de Firebase Genkit.
+
+genkit_flows:
+  customer_support_bot:
+    model: "vertexai/gemini-1.5-flash"
+    system_prompt: |
+      Eres un asistente experto de soporte al cliente.
+      Debes responder siempre en tono amable y profesional.
+      Si no tienes la respuesta en la base de datos de conocimiento, pide al usuario que se contacte con human@soporte.com.
+    temperature: 0.2
+    
+  product_recommendation:
+    model: "vertexai/gemini-1.5-pro"
+    system_prompt: |
+      Analiza el historial de compras y recomienda 3 productos similares.
+      Formatea la salida en estricto JSON.
+    temperature: 0.4

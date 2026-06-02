@@ -1,0 +1,39 @@
+{
+  "harness_name": "firebase-fullstack",
+  "evals": [
+    {
+      "id": "eval-1-server-first",
+      "prompt": "Genera la estructura base de Next.js respetando Server-First y Server Actions",
+      "assertions": [
+        {
+          "type": "path_exists",
+          "path": "src/app/page.tsx"
+        },
+        {
+          "type": "path_exists",
+          "path": "src/components"
+        }
+      ]
+    },
+    {
+      "id": "eval-2-infra-secrets",
+      "prompt": "Configura la aplicación para desplegar en App Hosting gestionando secretos",
+      "assertions": [
+        {
+          "type": "path_exists",
+          "path": "apphosting.yaml"
+        }
+      ]
+    },
+    {
+      "id": "eval-3-dataconnect",
+      "prompt": "Define el modelo de datos de Firebase Data Connect",
+      "assertions": [
+        {
+          "type": "path_exists",
+          "path": "dataconnect/schema.gql"
+        }
+      ]
+    }
+  ]
+}

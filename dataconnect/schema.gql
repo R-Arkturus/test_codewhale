@@ -1,0 +1,19 @@
+# Esta es la definición de tu base de datos relacional para Firebase Data Connect.
+# Las IAs deben modelar las tablas y relaciones aquí usando la sintaxis de GraphQL.
+
+# Ejemplo de una tabla de usuarios
+type User @table {
+  id: String! @col(name: "user_auth_id")
+  email: String!
+  createdAt: Date! @default(expr: "request.time")
+}
+
+type Person @table {
+  id: String! @col(name: "person_id")
+  nombre: String!
+  email: String!
+  telefono: String
+  fechaNacimiento: Date
+  createdAt: Date! @default(expr: "request.time")
+  updatedAt: Date
+}

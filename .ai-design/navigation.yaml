@@ -1,0 +1,23 @@
+# Estructura de Navegación para la IA
+# El Agente debe crear las rutas en el directorio /app respetando estas protecciones.
+
+routes:
+  - path: "/"
+    name: "Home"
+    requiresAuth: false
+    layout: "default"
+  - path: "/dashboard"
+    name: "Dashboard"
+    requiresAuth: true
+    layout: "app"
+  - path: "/login"
+    name: "Login"
+    requiresAuth: false
+    layout: "auth"
+
+navbar:
+  items:
+    - label: "Home"
+      href: "/"
+    - label: "Dashboard"
+      href: "/dashboard"
