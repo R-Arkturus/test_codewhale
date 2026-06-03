@@ -1,0 +1,23 @@
+query ListPersons @auth(level: PUBLIC) {
+  people(orderBy: [{ createdAt: DESC }]) {
+    id
+    nombre
+    email
+    telefono
+    fechaNacimiento
+    createdAt
+    updatedAt
+  }
+}
+
+query GetPersonById($id: String!) @auth(level: PUBLIC) {
+  person(id: $id) {
+    id
+    nombre
+    email
+    telefono
+    fechaNacimiento
+    createdAt
+    updatedAt
+  }
+}

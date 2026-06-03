@@ -1,27 +1,25 @@
-import { initializeApp, getApps, applicationDefault } from "firebase-admin/app";
-import { getFirestore } from "firebase-admin/firestore";
+import { initializeApp, getApps, applicationDefault, App } from "firebase-admin/app";
 
-function getAdminApp() {
-  if (getApps().length > 0) {
-    return getApps()[0];
-  }
+let _adminApp: App | null = null;
+
+export function getAdminApp(): App {
+  if (_adminApp) return _adminApp;
 
   const projectId =
     process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "demo-project";
 
   // Emulador local: no requiere credenciales
-  if (process.env.FIRESTORE_EMULATOR_HOST) {
-    console.log("🔥 Usando emulador de Firestore:", process.env.FIRESTORE_EMULATOR_HOST);
-    return initializeApp({ projectId });
+  if (process.env.FIREBASE_EMULATOR_HUB) {
+    console.log("🔥 Conectando a emulador de Firebase:", process.env.FIREBASE_EMULATOR_HUB);
+    _adminApp = initializeApp({ projectId });
+    return _adminApp;
   }
 
-  // Producción (Firebase App Hosting): usa Application Default Credentials
-  console.log("☁️  Usando Firestore en producción con ADC");
-  return initializeApp({
+  // Producción (Cloud Run / App Hosting): usa ADC
+  console.log("☁️  Inicializando Firebase en producción (ADC) para proyecto:", projectId);
+  _adminApp = initializeApp({
     projectId,
     credential: applicationDefault(),
   });
+  return _adminApp;
 }
-
-export const adminApp = getAdminApp();
-export const db = getFirestore(adminApp);

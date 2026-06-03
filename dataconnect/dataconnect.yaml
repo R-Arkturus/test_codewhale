@@ -1,0 +1,11 @@
+specVersion: "v1alpha"
+serviceId: "test_codewhale"
+location: "us-central1"
+schema:
+  source: "."
+  datasource:
+    postgresql:
+      database: "fdc"
+      cloudSql:
+        instanceId: "test-codewhale-sql"
+connectorDirs: ["connector"]

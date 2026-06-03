@@ -1,0 +1,35 @@
+mutation CreatePerson(
+  $nombre: String!
+  $email: String!
+  $telefono: String
+  $fechaNacimiento: Date
+) @auth(level: PUBLIC) {
+  person_insert(data: {
+    nombre: $nombre,
+    email: $email,
+    telefono: $telefono,
+    fechaNacimiento: $fechaNacimiento
+  })
+}
+
+mutation UpdatePerson(
+  $id: String!
+  $nombre: String
+  $email: String
+  $telefono: String
+  $fechaNacimiento: Date
+) @auth(level: PUBLIC) {
+  person_update(
+    id: $id,
+    data: {
+      nombre: $nombre,
+      email: $email,
+      telefono: $telefono,
+      fechaNacimiento: $fechaNacimiento
+    }
+  )
+}
+
+mutation DeletePerson($id: String!) @auth(level: PUBLIC) {
+  person_delete(id: $id)
+}
